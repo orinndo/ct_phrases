@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>単純CT：英語セリフ（再生ボタン付き）</title>
+  <style>
+    body{font-family:system-ui, -apple-system, sans-serif; margin:16px; line-height:1.35;}
+    h2{margin:0 0 10px 0;}
+    .controls{display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin:10px 0 14px;}
+    .row{display:flex; gap:12px; align-items:center; padding:10px 0; border-bottom:1px solid #eee;}
+    .text{flex:1; min-width:220px;}
+    .jp{color:#555; font-size:13px; margin-top:4px;}
+    .en{font-size:16px;}
+    button{font-size:16px; padding:10px 12px; min-width:96px;}
+    .tag{font-size:12px; color:#666;}
+    .warn{font-size:12px; color:#666; margin-top:10px;}
+    select{font-size:14px;}
+  </style>
+</head>
+<body>
+  <h2>単純CT：英語セリフ（▶︎/⏸で再生・停止）</h2>
+
+  <div class="controls">
+    <label>速度：
+      <select id="rate">
+        <option value="0.85">0.85</option>
+        <option value="0.9">0.90</option>
+        <option value="1" selected>1.00</option>
+        <option value="1.1">1.10</option>
+        <option value="1.2">1.20</option>
+      </select>
+    </label>
+
+    <label>声（英語）：
+      <select id="voice"></select>
+    </label>
+
+    <button id="stopAll">■ Stop</button>
+    <span class="tag" id="status">Ready</span>
+  </div>
+
+  <!-- rows -->
+  <div class="row">
+    <div class="text">
+      <div class="en"><b>Is Mr. / Ms. ○○ here? Please come in.</b></div>
+      <div class="jp">（〇〇さんいますか？どうぞお入りください。）</div>
+    </div>
+    <button data-say="Is Mr. or Ms. ____ here? Please come in.">▶︎ / ⏸</button>
+  </div>
+
+  <div class="row">
+    <div class="text">
+      <div class="en"><b>Could you tell me your date of birth?</b></div>
+      <div class="jp">（生年月日を教えて下さい。）</div>
+    </div>
+    <button data-say="Could you tell me your date of birth?">▶︎ / ⏸</button>
+  </div>
+
+  <div class="row">
+    <div class="text">
+      <div class="en"><b>Do you have any heart devices in your chest, like a pacemaker, ICD, or CRT?</b></div>
+      <div class="jp">（胸にペースメーカーやICD、CRTなどの心臓の機器はありますか？）</div>
+    </div>
+    <button data-say="Do you have any heart devices in your chest, like a pacemaker, I C D, or C R T?">▶︎ / ⏸</button>
+  </div>
+
+  <div class="row">
+    <div class="text">
+      <div class="en"><b>Okay, we’ll check your heart device after the test to confirm everything is functioning properly.</b></div>
+      <div class="jp">（PM、CRT-Pあり：検査後に機器確認します。）</div>
+    </div>
+    <button data-say="Okay, we’ll check your heart device after the test to confirm everything is functioning properly.">▶︎ / ⏸</button>
+  </div>
+
+  <div class="row">
+    <div class="text">
+      <div class="en"><b>Okay, we’ll check your heart device before and after the test to confirm everything is functioning properly.</b></div>
+      <div class="jp">（ICD、CRT-Dあり：検査の前後に機器確認します。）</div>
+    </div>
+    <button data-say="Okay, we’ll check your heart device before and after the test to confirm everything is functioning properly.">▶︎ / ⏸</button>
+  </div>
+
+  <div class="row">
+    <div class="text">
+      <div class="en"><b>Please sit on the bed and take off your shoes.</b></div>
+      <div class="jp">（ベッドに座って靴を脱いでください。）</div>
+    </div>
+    <button data-say="Please sit on the bed and take off your shoes.">▶︎ / ⏸</button>
+  </div>
+
+  <div class="row">
+    <div class="text">
+      <div class="en"><b>Please lie on your back on the bed.</b></div>
+      <div class="jp">（ベッドに仰向けで寝てください。）</div>
+    </div>
+    <button data-say="Please lie on your back on the bed.">▶︎ / ⏸</button>
+  </div>
+
+  <div class="row">
+    <div class="text">
+      <div class="en"><b>Your head goes here, and your feet go there.</b></div>
+      <div class="jp">（頭がここで足先がここです。）</div>
+    </div>
+    <button data-say="Your head goes here, and your feet go there.">▶︎ / ⏸</button>
+  </div>
+
+  <div class="row">
+    <div class="text">
+      <div class="en"><b>Please raise your arms over your head.</b></div>
+      <div class="jp">（両手を頭の上に上げてください。）</div>
+    </div>
+    <button data-say="Please raise your arms over your head.">▶︎ / ⏸</button>
+  </div>
+
+  <div class="row">
+    <div class="text">
+      <div class="en"><b>We’ll give you instructions to hold your breath in English during the scan, so please follow them.</b></div>
+      <div class="jp">（検査中は英語で息止め指示を出します。）</div>
+    </div>
+    <button data-say="We’ll give you instructions to hold your breath in English during the scan, so please follow them.">▶︎ / ⏸</button>
+  </div>
+
+  <div class="row">
+    <div class="text">
+      <div class="en"><b>The bed will move now.</b></div>
+      <div class="jp">（ベッドが動きます。）</div>
+    </div>
+    <button data-say="The bed will move now.">▶︎ / ⏸</button>
+  </div>
+
+  <div class="row">
+    <div class="text">
+      <div class="en"><b>We’ll start the scan now.</b></div>
+      <div class="jp">（それでは検査を始めます。）</div>
+    </div>
+    <button data-say="We’ll start the scan now.">▶︎ / ⏸</button>
+  </div>
+
+  <div class="row">
+    <div class="text">
+      <div class="en"><b>The scan is finished.</b></div>
+      <div class="jp">（検査が終わりました。）</div>
+    </div>
+    <button data-say="The scan is finished.">▶︎ / ⏸</button>
+  </div>
+
+  <div class="row">
+    <div class="text">
+      <div class="en"><b>Thank you for your cooperation.</b></div>
+      <div class="jp">（検査ご協力ありがとうございました。）</div>
+    </div>
+    <button data-say="Thank you for your cooperation.">▶︎ / ⏸</button>
+  </div>
+
+  <div class="row">
+    <div class="text">
+      <div class="en"><b>Please stay still on the bed until it stops moving.</b></div>
+      <div class="jp">（ベッドが停止するまで寝たままでお願いします。）</div>
+    </div>
+    <button data-say="Please stay still on the bed until it stops moving.">▶︎ / ⏸</button>
+  </div>
+
+  <div class="row">
+    <div class="text">
+      <div class="en"><b>Please sit up slowly.</b></div>
+      <div class="jp">（ゆっくり体を起こしてください。）</div>
+    </div>
+    <button data-say="Please sit up slowly.">▶︎ / ⏸</button>
+  </div>
+
+  <div class="row">
+    <div class="text">
+      <div class="en"><b>Please take care.</b></div>
+      <div class="jp">（お大事になさってください。）</div>
+    </div>
+    <button data-say="Please take care.">▶︎ / ⏸</button>
+  </div>
+
+  <p class="warn">
+    ※ このページは端末の英語音声（Siri等）を使って読み上げます。ネット不要（端末依存）です。<br>
+    ※ iPhone/iPadは「サイレントモード」だと音が出ないことがあります。
+  </p>
+
+<script>
+  const statusEl = document.getElementById("status");
+  const rateEl = document.getElementById("rate");
+  const voiceEl = document.getElementById("voice");
+  const stopAllBtn = document.getElementById("stopAll");
+
+  function setStatus(msg){ statusEl.textContent = msg; }
+
+  function loadVoices(){
+    const voices = speechSynthesis.getVoices() || [];
+    voiceEl.innerHTML = "";
+
+    const en = voices.filter(v => (v.lang || "").toLowerCase().startsWith("en"));
+    const list = en.length ? en : voices;
+
+    list.forEach(v=>{
+      const opt = document.createElement("option");
+      opt.value = v.name;
+      opt.textContent = `${v.name} (${v.lang})`;
+      voiceEl.appendChild(opt);
+    });
+
+    if(en.length) voiceEl.value = en[0].name;
+    else if(list.length) voiceEl.value = list[0].name;
+  }
+
+  loadVoices();
+  if (typeof speechSynthesis !== "undefined") {
+    speechSynthesis.onvoiceschanged = loadVoices;
+  }
+
+  function getSelectedVoice(){
+    const voices = speechSynthesis.getVoices() || [];
+    return voices.find(v => v.name === voiceEl.value) || null;
+  }
+
+  let currentText = null;
+
+  function stopAll(){
+    speechSynthesis.cancel();
+    currentText = null;
+    setStatus("Stopped");
+  }
+
+  function speak(text){
+    if(currentText === text){
+      if(speechSynthesis.speaking && !speechSynthesis.paused){
+        speechSynthesis.pause();
+        setStatus("Paused");
+        return;
+      }
+      if(speechSynthesis.paused){
+        speechSynthesis.resume();
+        setStatus("Playing");
+        return;
+      }
+    }
+
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.rate = parseFloat(rateEl.value || "1");
+    const v = getSelectedVoice();
+    if(v) u.voice = v;
+
+    u.onstart = ()=>{ currentText = text; setStatus("Playing"); };
+    u.onend = ()=>{ setStatus("Ready"); };
+    u.onerror = ()=>{ setStatus("Error"); };
+
+    speechSynthesis.speak(u);
+  }
+
+  document.querySelectorAll("button[data-say]").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      speak(btn.getAttribute("data-say"));
+    });
+  });
+
+  stopAllBtn.addEventListener("click", stopAll);
+</script>
+</body>
+</html>
